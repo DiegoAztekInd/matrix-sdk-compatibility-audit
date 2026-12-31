@@ -7,8 +7,8 @@
   "cargoAuditVersion": "0.23.0",
   "cargoAuditSourceSHA256": "956f85aedfb64db887ec38466f982fc2b1ae55de726d4a12f2fddd5b812c6446",
   "advisorySnapshotCommit": "69b1c52952634c8ca0ef7285d14b9d47e40342dd",
-  "independentWorkflowReviewApproved": false,
-  "advisorySnapshotIndependentlyApproved": false,
+  "independentWorkflowReviewApproved": true,
+  "advisorySnapshotIndependentlyApproved": true,
   "nativeSDKCompilationEnabled": false,
   "generatorOriginalCargoLockSHA256": "145fa3714b1417733cc79dd57ac6c8f4986fc1574d42adf486517ea67cb141e2",
   "generatorRuntimeCargoSHA256": "800404ef0d46c2c8a508d66865cea74d76c57667c35b2cdd41a499604269c75d"
