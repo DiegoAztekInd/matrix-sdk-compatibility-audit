@@ -7,16 +7,16 @@
   "cargoAuditVersion": "0.23.0",
   "cargoAuditSourceSHA256": "956f85aedfb64db887ec38466f982fc2b1ae55de726d4a12f2fddd5b812c6446",
   "advisorySnapshotCommit": "69b1c52952634c8ca0ef7285d14b9d47e40342dd",
-  "nativeSDKCompilationEnabled": true,
+  "nativeSDKCompilationEnabled": false,
   "generatorOriginalCargoLockSHA256": "145fa3714b1417733cc79dd57ac6c8f4986fc1574d42adf486517ea67cb141e2",
   "generatorRuntimeCargoSHA256": "800404ef0d46c2c8a508d66865cea74d76c57667c35b2cdd41a499604269c75d",
-  "independentCompilationWorkflowReviewApproved": true,
+  "independentCompilationWorkflowReviewApproved": false,
   "auditResultsIndependentlyApproved": true,
-  "releasePublicationIndependentlyApproved": true,
+  "releasePublicationIndependentlyApproved": false,
   "generatorCargoLockSHA256": "d86431c889739f35390891cb9bd05c5c048a04cf72e595a7e932a61936b72871",
   "independentlyClearedAuditCommit": "a52860c7ff88970bca2dc33803818a7ede0992a9",
   "generatorPortPatchSHA256": "d0baa4722180b99e939c240ac5a2d98b4b1025832fd2a046ecb242aaf3bcf962",
-  "generatorRuntimeNPMLockSHA256": "147faa4df9c3688f024e996f4af1eec6be68bb89c5c54184ca062bf54cfd87a1",
+  "generatorRuntimeNPMLockSHA256": "b7d5766e22579d1851c9044e70e03f847d587c7684eca57d06a82af13e0bc822",
   "androidNDKVersion": "27.3.13750724",
   "androidAPI": 24,
   "iosDeploymentTarget": "15.1",
@@ -33,7 +33,7 @@
   "repository": "DiegoAztekInd/matrix-sdk-compatibility-audit",
   "cargoNDKClearedAuditCommit": "bc36529a182f6e83818c64424bb797a333c2218e",
   "independentlyClearedPlatforms": {
-    "ios": true,
-    "android": true
+    "ios": false,
+    "android": false
   }
 }
