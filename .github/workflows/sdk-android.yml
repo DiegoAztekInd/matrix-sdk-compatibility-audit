@@ -1,0 +1,43 @@
+# DRAFT: requires exact resolved lock, audit and independent workflow clearance.
+name: Public android SDK compilation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-sdk-android
+  cancel-in-progress: false
+jobs:
+  sdk:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    # Scoped to this public SDK repository. Token is exposed only to final publishing step.
+    permissions:
+      contents: write
+    env:
+      PLATFORM: android
+      CARGO_TERM_COLOR: never
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+      npm_config_ignore_scripts: 'true'
+    steps:
+      - name: Read exact reviewed public compilation inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c credential.helper= -c core.hooksPath=/dev/null init review
+          git -C review -c credential.helper= fetch --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git -C review -c core.hooksPath=/dev/null -c core.autocrlf=false checkout --detach FETCH_HEAD
+          test "$(git -C review rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify gates, acquire exact sources and compile SDK tools
+        shell: bash
+        run: bash review/scripts/prepare-sdk.sh
+      - name: Compile and verify only public native SDK outputs
+        shell: bash
+        run: bash review/scripts/build-platform.sh
+      - name: Publish verification payload without Actions artifact or cache storage
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash review/scripts/publish-sdk.sh
