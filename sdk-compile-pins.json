@@ -7,12 +7,12 @@
   "cargoAuditVersion": "0.23.0",
   "cargoAuditSourceSHA256": "956f85aedfb64db887ec38466f982fc2b1ae55de726d4a12f2fddd5b812c6446",
   "advisorySnapshotCommit": "69b1c52952634c8ca0ef7285d14b9d47e40342dd",
-  "nativeSDKCompilationEnabled": false,
+  "nativeSDKCompilationEnabled": true,
   "generatorOriginalCargoLockSHA256": "145fa3714b1417733cc79dd57ac6c8f4986fc1574d42adf486517ea67cb141e2",
   "generatorRuntimeCargoSHA256": "800404ef0d46c2c8a508d66865cea74d76c57667c35b2cdd41a499604269c75d",
-  "independentCompilationWorkflowReviewApproved": false,
+  "independentCompilationWorkflowReviewApproved": true,
   "auditResultsIndependentlyApproved": true,
-  "releasePublicationIndependentlyApproved": false,
+  "releasePublicationIndependentlyApproved": true,
   "generatorCargoLockSHA256": "d86431c889739f35390891cb9bd05c5c048a04cf72e595a7e932a61936b72871",
   "independentlyClearedAuditCommit": "a52860c7ff88970bca2dc33803818a7ede0992a9",
   "generatorPortPatchSHA256": "19c1329cafaf309df4bff4b780340cdd0c888a76570493a79cd0509eec62bb7e",
@@ -33,7 +33,7 @@
   "repository": "DiegoAztekInd/matrix-sdk-compatibility-audit",
   "cargoNDKClearedAuditCommit": "bc36529a182f6e83818c64424bb797a333c2218e",
   "independentlyClearedPlatforms": {
-    "ios": false,
-    "android": false
+    "android": true,
+    "ios": false
   }
 }
