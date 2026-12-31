@@ -1,0 +1,70 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -24,10 +24,10 @@
+ pathdiff = { version = "0.2.1", features = ["camino"] }
+ serde = { version = "1", features = ["derive"] }
+ toml = "0.8.22"
+-uniffi = "=0.31"
+-uniffi_bindgen = "=0.31"
+-uniffi_core = { version = "=0.31", default-features = false }
+-uniffi_meta = "=0.31"
++uniffi = "=0.32.2"
++uniffi_bindgen = "=0.32.2"
++uniffi_core = { version = "=0.32.2", default-features = false }
++uniffi_meta = "=0.32.2"
+ ubrn_fixture_testing = { path = "crates/ubrn_fixture_testing" }
+ ubrn_macros = { path = "crates/ubrn_macros" }
+ uniffi-runtime-wasm = { path = "runtimes/wasm/helper-crate" }
+--- a/crates/uniffi-runtime-javascript/Cargo.toml
++++ b/crates/uniffi-runtime-javascript/Cargo.toml
+@@ -11,7 +11,7 @@
+ categories = ["api-bindings", "development-tools::ffi"]
+ 
+ [dependencies]
+-uniffi_core = { version = "=0.31", default-features = false, optional = true }
++uniffi_core = { version = "=0.32.2", default-features = false, optional = true }
+ wasm-bindgen = { version = "0.2.97", optional = true }
+ 
+ [features]
+--- a/crates/ubrn_bindgen/src/bindings/extensions.rs
++++ b/crates/ubrn_bindgen/src/bindings/extensions.rs
+@@ -25,6 +25,7 @@
+         let meta = uniffi_meta::FnMetadata {
+             module_path: "internal".to_string(),
+             name: "ffi__string_to_buffer".to_owned(),
++            orig_name: None,
+             is_async: false,
+             inputs: Default::default(),
+             return_type: None,
+@@ -45,6 +46,7 @@
+         let meta = uniffi_meta::FnMetadata {
+             module_path: "internal".to_string(),
+             name: "ffi__string_from_buffer".to_owned(),
++            orig_name: None,
+             is_async: false,
+             inputs: Default::default(),
+             return_type: None,
+@@ -65,6 +67,7 @@
+         let meta = uniffi_meta::FnMetadata {
+             module_path: "internal".to_string(),
+             name: "ffi__string_to_byte_length".to_owned(),
++            orig_name: None,
+             is_async: false,
+             inputs: Default::default(),
+             return_type: None,
+@@ -85,6 +88,7 @@
+         let meta = uniffi_meta::FnMetadata {
+             module_path: "internal".to_string(),
+             name: "ffi__read_string_from_buffer".to_owned(),
++            orig_name: None,
+             is_async: false,
+             inputs: Default::default(),
+             return_type: None,
+@@ -146,6 +150,7 @@
+             module_path: "internal".to_string(),
+             self_name: self.name().to_string(),
+             name: "ffi__bless_pointer".to_owned(),
++            orig_name: None,
+             is_async: false,
+             inputs: Default::default(),
+             return_type: None,
