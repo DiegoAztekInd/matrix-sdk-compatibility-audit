@@ -15,17 +15,6 @@
  ubrn_fixture_testing = { path = "crates/ubrn_fixture_testing" }
  ubrn_macros = { path = "crates/ubrn_macros" }
  uniffi-runtime-wasm = { path = "runtimes/wasm/helper-crate" }
---- a/crates/uniffi-runtime-javascript/Cargo.toml
-+++ b/crates/uniffi-runtime-javascript/Cargo.toml
-@@ -11,7 +11,7 @@
- categories = ["api-bindings", "development-tools::ffi"]
- 
- [dependencies]
--uniffi_core = { version = "=0.31", default-features = false, optional = true }
-+uniffi_core = { version = "=0.32.2", default-features = false, optional = true }
- wasm-bindgen = { version = "0.2.97", optional = true }
- 
- [features]
 --- a/crates/ubrn_bindgen/src/bindings/extensions.rs
 +++ b/crates/ubrn_bindgen/src/bindings/extensions.rs
 @@ -25,6 +25,7 @@
@@ -68,3 +57,490 @@
              is_async: false,
              inputs: Default::default(),
              return_type: None,
+--- a/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/builders.rs
++++ b/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/builders.rs
+@@ -82,7 +82,7 @@
+     let ffi_converter_name = ffi_converter_name_for(config, &custom.self_type);
+     let builtin_type_name = type_label_for(config, &custom.builtin.ty);
+     let builtin_ffi_converter = ffi_converter_name_for(config, &custom.builtin);
+-    let ffi_type_name = ffi_type_to_ts_name(&custom.builtin.ffi_type.ty);
++    let ffi_type_name = ffi_type_to_ts_name(&custom.builtin.ffi_type);
+ 
+     let custom_config = config
+         .custom_types
+@@ -142,6 +142,7 @@
+         }
+         general::Literal::EmptySequence => "[]".into(),
+         general::Literal::EmptyMap => "new Map()".into(),
++        general::Literal::EmptySet => "new Set()".into(),
+         general::Literal::None => "undefined".into(),
+         general::Literal::Some { inner } => render_default_value(config, inner),
+     }
+@@ -149,7 +150,7 @@
+ 
+ fn render_default_value(config: &Config, dv: &general::DefaultValue) -> String {
+     match dv {
+-        general::DefaultValue::Literal(lit_node) => render_literal(config, &lit_node.lit),
++        general::DefaultValue::Literal(lit_node) => render_literal(config, lit_node),
+         general::DefaultValue::Default(tn) => render_type_default(config, &tn.ty),
+     }
+ }
+@@ -177,6 +178,8 @@
+         general::Type::Optional { .. } => "undefined".into(),
+         general::Type::Sequence { .. } => "[]".into(),
+         general::Type::Map { .. } => "new Map()".into(),
++        general::Type::Set { .. } => "new Set()".into(),
++        general::Type::Box { inner_type } => render_type_default(_config, inner_type),
+         general::Type::Custom { builtin, .. } => render_type_default(_config, builtin),
+         general::Type::Record { name, .. } => {
+             let name = rewrite_js_builtins(&name.to_upper_camel_case());
+@@ -207,8 +210,8 @@
+ 
+ /// Discriminants stay in JS (not sent across the FFI), so large integers
+ /// can be safely narrowed to JS numbers when they fit.
+-fn render_variant_discr(config: &Config, discr: &general::LiteralNode) -> String {
+-    match &discr.lit {
++fn render_variant_discr(config: &Config, discr: &general::Literal) -> String {
++    match discr {
+         general::Literal::String(s) => format!("\"{}\"", s),
+         general::Literal::UInt(n, _, type_node) => match &type_node.ty {
+             general::Type::Int64 | general::Type::UInt64 => {
+@@ -283,11 +286,10 @@
+     }
+ }
+ 
+-/// `Some` only when Rust declares an explicit discriminant type (e.g. `#[repr(u8)]`).
++/// UniFFI 0.32 computes the discriminant type even without an explicit repr.
++/// Emit its resolved values; wire encoding remains the 1-based i32 variant index.
+ fn discr_type_for(config: &Config, en: &general::Enum) -> Option<String> {
+-    en.meta_discr_type
+-        .as_ref()
+-        .map(|t| type_label_for(config, &t.ty))
++    Some(type_label_for(config, &en.discr_type.ty))
+ }
+ 
+ pub(super) fn build_enum(config: &Config, en: &general::Enum, flavor: &AbiFlavor) -> TsEnum {
+@@ -444,7 +446,7 @@
+         .collect();
+     let return_type = callable.return_type.ty.as_ref().map(|tn| {
+         let ts_type = type_label_for(config, &tn.ty);
+-        let ffi_type = ffi_type_to_ts_name(&tn.ffi_type.ty);
++        let ffi_type = ffi_type_to_ts_name(&tn.ffi_type);
+         let is_rust_buffer = ffi_type == "Uint8Array";
+         TsReturnType {
+             ts_type,
+@@ -737,7 +739,7 @@
+         false,
+     ));
+ 
+-    let general::FfiType::Function(ref ffi_fn_name) = vm.ffi_type.ty else {
++    let general::FfiType::Function(ref ffi_fn_name) = vm.ffi_type else {
+         return TsVtableField {
+             name,
+             method,
+@@ -773,7 +775,7 @@
+                 .return_type
+                 .ty
+                 .as_ref()
+-                .map(|tn| ffi_default_value_for(&tn.ffi_type.ty))
++                .map(|tn| ffi_default_value_for(&tn.ffi_type))
+                 .unwrap_or_default(),
+         })
+ }
+@@ -792,7 +794,7 @@
+             .filter(|a| a.name != "uniffi_out_return" && a.name != "uniffi_out_dropped_callback")
+             .map(|a| TsFfiArg {
+                 name: arg_name(&a.name),
+-                ffi_type: ffi_type_to_ts_name(&a.ty.ty),
++                ffi_type: ffi_type_to_ts_name(&a.ty),
+             })
+             .collect();
+         (args, ffi_fn.has_rust_call_status_arg)
+@@ -803,7 +805,7 @@
+         }];
+         args.extend(callable.arguments.iter().map(|a| TsFfiArg {
+             name: arg_name(&a.name),
+-            ffi_type: ffi_type_to_ts_name(&a.ty.ffi_type.ty),
++            ffi_type: ffi_type_to_ts_name(&a.ty.ffi_type),
+         }));
+         (args, false)
+     }
+@@ -908,3 +910,34 @@
+         initialization_fns,
+     }
+ }
++
++#[cfg(test)]
++mod uniffi032_value_tests {
++    use super::*;
++    fn integer_type(ty: general::Type, ffi_type: general::FfiType) -> general::TypeNode {
++        general::TypeNode { canonical_name: "TestInteger".into(), id: 0,
++            is_used_as_error: false, ffi_type, ty }
++    }
++    #[test]
++    fn signed_and_unsigned_discriminants_preserve_values() {
++        let config = Config::default();
++        let signed = integer_type(general::Type::Int32, general::FfiType::Int32);
++        let unsigned = integer_type(general::Type::UInt32, general::FfiType::UInt32);
++        assert_eq!(render_variant_discr(&config, &general::Literal::Int(-7, general::Radix::Decimal, signed)), "-7");
++        assert_eq!(render_variant_discr(&config, &general::Literal::UInt(42, general::Radix::Decimal, unsigned)), "42");
++    }
++    #[test]
++    fn integer64_defaults_preserve_precision() {
++        let config = Config::default();
++        let unsigned = integer_type(general::Type::UInt64, general::FfiType::UInt64);
++        assert_eq!(render_literal(&config, &general::Literal::UInt(u64::MAX, general::Radix::Decimal, unsigned)),
++            "BigInt(\"18446744073709551615\")");
++    }
++    #[test]
++    fn new_collection_defaults_are_explicit() {
++        let config = Config::default();
++        assert_eq!(render_literal(&config, &general::Literal::EmptySet), "new Set()");
++        assert_eq!(render_type_default(&config, &general::Type::Box { inner_type: Box::new(general::Type::Int32) }), "0");
++        assert_eq!(render_type_default(&config, &general::Type::Set { inner_type: Box::new(general::Type::String) }), "new Set()");
++    }
++}
+--- a/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/mod.rs
++++ b/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/mod.rs
+@@ -371,7 +371,7 @@
+         config: &Config,
+         namespace: &general::Namespace,
+         flavor: &AbiFlavor,
+-    ) -> Vec<TsTypeDefinition> {
++    ) -> anyhow::Result<Vec<TsTypeDefinition>> {
+         let mut defs = Vec::new();
+ 
+         let ffi_fn_types: HashMap<String, &general::FfiFunctionType> = namespace
+@@ -398,6 +398,8 @@
+                         defs.push(TsTypeDefinition::StringHelper(build_string_helper(flavor)));
+                     }
+                 }
++                general::TypeDefinition::Box(_) => anyhow::bail!("R06 unsupported UniFFI Box type in namespace {}: separate ABI review required", namespace.name),
++                general::TypeDefinition::Set(_) => anyhow::bail!("R06 unsupported UniFFI Set type in namespace {}: separate ABI review required", namespace.name),
+                 general::TypeDefinition::Optional(opt) => {
+                     deferred_wrappers
+                         .push(TsTypeDefinition::SimpleWrapper(build_optional(config, opt)));
+@@ -414,6 +416,8 @@
+                     if matches!(
+                         custom.builtin.ty,
+                         general::Type::Map { .. }
++                            | general::Type::Box { .. }
++                            | general::Type::Set { .. }
+                             | general::Type::Sequence { .. }
+                             | general::Type::Optional { .. }
+                     ) {
+@@ -457,7 +461,7 @@
+ 
+         defs.append(&mut deferred_wrappers);
+ 
+-        defs
++        Ok(defs)
+     }
+ 
+     fn collect_all_imports(&self) -> ImportAccumulator {
+@@ -526,7 +530,7 @@
+         let module_name = namespace.name.clone();
+         let namespace_docstring = namespace.docstring.as_deref().map(format_docstring);
+         let supports_rust_backtrace = flavor.supports_rust_backtrace();
+-        let type_definitions = Self::build_type_definitions(config, namespace, &flavor);
++        let type_definitions = Self::build_type_definitions(config, namespace, &flavor)?;
+         let functions = build_functions(config, namespace, &flavor);
+         let initialization = build_initialization(namespace, &flavor);
+ 
+@@ -855,3 +859,39 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod uniffi032_refusal_tests {
++    use super::*;
++    fn namespace(td: general::TypeDefinition) -> general::Namespace {
++        general::Namespace { name: "test".into(), crate_name: "test".into(),
++            config_toml: None, docstring: None, functions: vec![],
++            type_definitions: vec![td], ffi_definitions: Default::default(), checksums: vec![],
++            ffi_rustbuffer_alloc: general::RustFfiFunctionName("alloc".into()),
++            ffi_rustbuffer_from_bytes: general::RustFfiFunctionName("from_bytes".into()),
++            ffi_rustbuffer_free: general::RustFfiFunctionName("free".into()),
++            ffi_rustbuffer_reserve: general::RustFfiFunctionName("reserve".into()),
++            ffi_uniffi_contract_version: general::RustFfiFunctionName("contract".into()),
++            correct_contract_version: "0".into() }
++    }
++    fn node(ty: general::Type) -> general::TypeNode {
++        general::TypeNode { canonical_name: "Unreviewed".into(), id: 0,
++            is_used_as_error: false, ffi_type: general::FfiType::RustBuffer(None), ty }
++    }
++    #[test]
++    fn box_generation_fails_closed_with_named_error() {
++        let inner = node(general::Type::String);
++        let ns = namespace(general::TypeDefinition::Box(general::BoxedType {
++            self_type: node(general::Type::Box { inner_type: Box::new(general::Type::String) }), inner }));
++        let error = TsApiModule::build_type_definitions(&Config::default(), &ns, &AbiFlavor::Jsi).err().expect("unsupported container must fail").to_string();
++        assert!(error.contains("unsupported UniFFI Box type"));
++    }
++    #[test]
++    fn set_generation_fails_closed_with_named_error() {
++        let inner = node(general::Type::String);
++        let ns = namespace(general::TypeDefinition::Set(general::SetType {
++            self_type: node(general::Type::Set { inner_type: Box::new(general::Type::String) }), inner }));
++        let error = TsApiModule::build_type_definitions(&Config::default(), &ns, &AbiFlavor::Jsi).err().expect("unsupported container must fail").to_string();
++        assert!(error.contains("unsupported UniFFI Set type"));
++    }
++}
+--- a/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/type_helpers.rs
++++ b/crates/ubrn_bindgen/src/bindings/gen_typescript/api_module/type_helpers.rs
+@@ -87,6 +87,8 @@
+         | general::Type::Enum { name, .. }
+         | general::Type::CallbackInterface { name, .. }
+         | general::Type::Custom { name, .. } => rewrite_js_builtins(&name.to_upper_camel_case()),
++        general::Type::Box { inner_type } => type_label_for(config, inner_type),
++        general::Type::Set { inner_type } => format!("Set<{}>", type_label_for(config, inner_type)),
+         general::Type::Optional { inner_type } => {
+             format!("{} | undefined", type_label_for(config, inner_type))
+         }
+--- a/crates/ubrn_bindgen/src/bindings/gen_typescript/ffi_module/builder.rs
++++ b/crates/ubrn_bindgen/src/bindings/gen_typescript/ffi_module/builder.rs
+@@ -115,7 +115,7 @@
+             .iter()
+             .map(|arg| FfiArgDecl {
+                 name: arg.name.to_lower_camel_case(),
+-                type_name: type_mapper(&arg.ty.ty),
++                type_name: type_mapper(&arg.ty),
+             })
+             .collect();
+ 
+@@ -126,7 +126,7 @@
+             });
+         }
+ 
+-        let return_type = func.return_type.ty.as_ref().map(|rt| type_mapper(&rt.ty));
++        let return_type = func.return_type.ty.as_ref().map(|rt| type_mapper(rt));
+ 
+         FfiFunctionDecl {
+             name: format!("ubrn_{}", func.name.0),
+@@ -255,7 +255,7 @@
+             .filter(|a| a.name != "uniffi_out_return" && a.name != "uniffi_out_dropped_callback")
+             .map(|arg| FfiArgDecl {
+                 name: arg.name.to_lower_camel_case(),
+-                type_name: ffi_type_to_ts(&arg.ty.ty),
++                type_name: ffi_type_to_ts(&arg.ty),
+             })
+             .collect();
+ 
+@@ -272,10 +272,10 @@
+                 .iter()
+                 .find(|a| a.name == "uniffi_out_return" || a.name == "uniffi_out_dropped_callback")
+                 .and_then(|a| {
+-                    if matches!(&a.ty.ty, general::FfiType::VoidPointer) {
++                    if matches!(&a.ty, general::FfiType::VoidPointer) {
+                         return None;
+                     }
+-                    let inner = match &a.ty.ty {
++                    let inner = match &a.ty {
+                         general::FfiType::Reference(t) | general::FfiType::MutReference(t) => t,
+                         t => return Some(ffi_type_to_ts(t)),
+                     };
+@@ -308,7 +308,7 @@
+         let is_vtable = s
+             .fields
+             .iter()
+-            .any(|f| matches!(f.ty.ty, general::FfiType::Function(_)));
++            .any(|f| matches!(f.ty, general::FfiType::Function(_)));
+         let exported = is_vtable || is_foreign_future;
+ 
+         let fields = s
+@@ -316,7 +316,7 @@
+             .iter()
+             .map(|f| FfiFieldDecl {
+                 name: f.name.clone(),
+-                type_name: ffi_type_to_ts(&f.ty.ty),
++                type_name: ffi_type_to_ts(&f.ty),
+             })
+             .collect();
+ 
+--- a/crates/ubrn_bindgen/src/bindings/gen_typescript/ffi_module_player/builder.rs
++++ b/crates/ubrn_bindgen/src/bindings/gen_typescript/ffi_module_player/builder.rs
+@@ -64,8 +64,7 @@
+                 .unwrap_or_else(|| panic!("async_data names `{complete}`, which is not defined"))
+                 .return_type
+                 .ty
+-                .as_ref()
+-                .map(|rt| &rt.ty);
++                .as_ref();
+             let def = PlayerAsyncDef {
+                 poll: data.ffi_rust_future_poll.0.clone(),
+                 cancel: data.ffi_rust_future_cancel.0.clone(),
+@@ -157,14 +156,14 @@
+                     let args: Vec<String> = func
+                         .arguments
+                         .iter()
+-                        .map(|arg| ffi_type_to_player(&arg.ty.ty))
++                        .map(|arg| ffi_type_to_player(&arg.ty))
+                         .collect();
+ 
+                     let ret = func
+                         .return_type
+                         .ty
+                         .as_ref()
+-                        .map(|rt| ffi_type_to_player(&rt.ty))
++                        .map(|rt| ffi_type_to_player(rt))
+                         .unwrap_or_else(|| "FfiType.Void".into());
+ 
+                     result.push(PlayerFunctionDef {
+@@ -204,7 +203,7 @@
+                     .filter(|a| {
+                         a.name != "uniffi_out_return" && a.name != "uniffi_out_dropped_callback"
+                     })
+-                    .map(|arg| ffi_type_to_player(&arg.ty.ty))
++                    .map(|arg| ffi_type_to_player(&arg.ty))
+                     .collect();
+ 
+                 let ret = if has_out_return {
+@@ -213,13 +212,13 @@
+                         .find(|a| {
+                             a.name == "uniffi_out_return" || a.name == "uniffi_out_dropped_callback"
+                         })
+-                        .map(|a| ret_tag_for_out_return(&a.ty.ty))
++                        .map(|a| ret_tag_for_out_return(&a.ty))
+                         .unwrap_or_else(|| "FfiType.Void".into())
+                 } else {
+                     ft.return_type
+                         .ty
+                         .as_ref()
+-                        .map(|rt| ffi_type_to_player(&rt.ty))
++                        .map(|rt| ffi_type_to_player(rt))
+                         .unwrap_or_else(|| "FfiType.Void".into())
+                 };
+ 
+@@ -246,7 +245,7 @@
+                     .iter()
+                     .map(|f| PlayerFieldDef {
+                         name: f.name.clone(),
+-                        type_expr: ffi_type_to_player(&f.ty.ty),
++                        type_expr: ffi_type_to_player(&f.ty),
+                     })
+                     .collect();
+ 
+@@ -324,7 +323,7 @@
+             .iter()
+             .map(|arg| FfiArgDecl {
+                 name: arg.name.to_lower_camel_case(),
+-                type_name: ffi_type_to_ts(&arg.ty.ty),
++                type_name: ffi_type_to_ts(&arg.ty),
+             })
+             .collect();
+ 
+--- a/crates/ubrn_bindgen/src/cli.rs
++++ b/crates/ubrn_bindgen/src/cli.rs
+@@ -10,9 +10,39 @@
+ use serde::Deserialize;
+ use ubrn_common::{mk_dir, path_or_shim, CrateMetadata, Utf8PathBufExt as _};
+ use uniffi_bindgen::{
+-    cargo_metadata::CrateConfigSupplier, pipeline::general, BindgenLoader, BindgenPaths,
++    pipeline::general, BindgenLoader, BindgenPaths, BindgenPathsLayer, GlobalConfig,
+     ComponentInterface,
+ };
++
++// Keep the existing cargo_metadata dependency and map its crate roots through
++// UniFFI's public layer trait. Never mix Metadata values from different versions.
++struct CompatibleCrateRoots(std::collections::HashMap<String, Utf8PathBuf>);
++impl From<cargo_metadata::Metadata> for CompatibleCrateRoots {
++    fn from(metadata: cargo_metadata::Metadata) -> Self {
++        let mut roots = std::collections::HashMap::new();
++        for package in metadata.packages {
++            for target in package.targets {
++                if target.is_bin() || target.is_example() || target.is_test()
++                    || target.is_bench() || target.is_custom_build() { continue; }
++                if let Some(parent) = package.manifest_path.parent() {
++                    roots.insert(target.name.replace('-', "_"), parent.to_owned());
++                }
++            }
++        }
++        Self(roots)
++    }
++}
++impl BindgenPathsLayer for CompatibleCrateRoots {
++    fn get_crate_root(&self, crate_name: &str) -> Option<Utf8PathBuf> {
++        self.0.get(crate_name).cloned()
++    }
++}
++// Preserve the old explicit flat --config override for the legacy C++ loader.
++// The pipeline loader below still uses each crate's own config.
++struct ExplicitConfigOverride(Utf8PathBuf);
++impl BindgenPathsLayer for ExplicitConfigOverride {
++    fn get_config_path(&self, _crate_name: &str) -> Option<Utf8PathBuf> { Some(self.0.clone()) }
++}
+ 
+ #[cfg(feature = "wasm")]
+ use super::{bindings::gen_rust, wasm::generate_rs, wasm_metadata};
+@@ -232,14 +262,14 @@
+     fn create_loader(&self, manifest_path: Option<&Utf8PathBuf>) -> Result<BindgenLoader> {
+         let mut bindgen_paths = BindgenPaths::default();
+         if let Some(config_path) = &self.source.config {
+-            bindgen_paths.add_config_override_layer(config_path.clone());
++            bindgen_paths.add_layer(ExplicitConfigOverride(config_path.clone()));
+         }
+         let cwd = Utf8PathBuf::from("Cargo.toml");
+         let manifest_path = manifest_path.unwrap_or(&cwd);
+         let cargo_metadata = CrateMetadata::cargo_metadata(manifest_path)?;
+-        let config_supplier = CrateConfigSupplier::from(cargo_metadata);
++        let config_supplier = CompatibleCrateRoots::from(cargo_metadata);
+         bindgen_paths.add_layer(config_supplier);
+-        Ok(BindgenLoader::new(bindgen_paths))
++        Ok(BindgenLoader::new(bindgen_paths, GlobalConfig::default()))
+     }
+ 
+     /// Create a loader for the pipeline that uses only per-crate configs.
+@@ -253,9 +283,9 @@
+         let cwd = Utf8PathBuf::from("Cargo.toml");
+         let manifest_path = manifest_path.unwrap_or(&cwd);
+         let cargo_metadata = CrateMetadata::cargo_metadata(manifest_path)?;
+-        let config_supplier = CrateConfigSupplier::from(cargo_metadata);
++        let config_supplier = CompatibleCrateRoots::from(cargo_metadata);
+         bindgen_paths.add_layer(config_supplier);
+-        Ok(BindgenLoader::new(bindgen_paths))
++        Ok(BindgenLoader::new(bindgen_paths, GlobalConfig::default()))
+     }
+ }
+ 
+@@ -549,3 +579,29 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod uniffi032_paths_tests {
++    use super::*;
++    #[test]
++    fn crate_layer_resolves_config_and_udl_without_cross_version_metadata() {
++        let roots = CompatibleCrateRoots(std::collections::HashMap::from([
++            ("matrix_sdk_ffi".into(), Utf8PathBuf::from("/review/sdk")),
++            ("dependency".into(), Utf8PathBuf::from("/review/dependency")),
++        ]));
++        assert_eq!(roots.get_config_path("matrix_sdk_ffi"), Some("/review/sdk/uniffi.toml".into()));
++        assert_eq!(roots.get_config_path("dependency"), Some("/review/dependency/uniffi.toml".into()));
++        assert_eq!(roots.get_udl_path("dependency", "api"), Some("/review/dependency/src/api.udl".into()));
++        assert_eq!(roots.get_crate_root("unknown"), None);
++    }
++    #[test]
++    fn explicit_legacy_override_has_first_layer_precedence() {
++        let mut paths = BindgenPaths::default();
++        paths.add_layer(ExplicitConfigOverride("/review/explicit.toml".into()));
++        paths.add_layer(CompatibleCrateRoots(std::collections::HashMap::from([
++            ("matrix_sdk_ffi".into(), Utf8PathBuf::from("/review/sdk")),
++        ])));
++        assert_eq!(paths.get_config_path("matrix_sdk_ffi"), Some("/review/explicit.toml".into()));
++        assert_eq!(paths.get_crate_root("matrix_sdk_ffi"), Some("/review/sdk".into()));
++    }
++}
+--- a/crates/uniffi-runtime-javascript/Cargo.toml
++++ b/crates/uniffi-runtime-javascript/Cargo.toml
+@@ -11,7 +11,7 @@
+ categories = ["api-bindings", "development-tools::ffi"]
+ 
+ [dependencies]
+-uniffi_core = { version = "=0.31", default-features = false, optional = true }
++uniffi_core = { version = "=0.32.2", default-features = false, optional = true }
+ wasm-bindgen = { version = "0.2.97", optional = true }
+ 
+ [features]
