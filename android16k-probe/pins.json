@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "sdkRelease": "26.12.17",
+  "sdkSourceRevision": "997dd25af8db25ae7464a55f9bef20052bfb8185",
+  "repositoryId": "1519844091",
+  "googleMetadataSHA256": "352f67bfc17d846b95cd794866e6d13ee234ea20a2f4b37370471b78794f5665",
+  "archives": [
+    {
+      "file": "commandlinetools-linux-13114758_latest.zip",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip",
+      "bytes": 164760899,
+      "publishedSHA1": "5fdcc763663eefb86a5b8879697aa6088b041e70",
+      "sha256": "7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/repository2-3.xml"
+    },
+    {
+      "file": "build-tools_r35_linux.zip",
+      "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+      "bytes": 61958799,
+      "publishedSHA1": "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc",
+      "sha256": "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/repository2-3.xml"
+    },
+    {
+      "file": "platform-tools_r37.0.3-linux.zip",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+      "bytes": 9571024,
+      "publishedSHA1": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+      "sha256": "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/repository2-3.xml"
+    },
+    {
+      "file": "emulator-linux_x64-16970787.zip",
+      "url": "https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip",
+      "bytes": 350068887,
+      "publishedSHA1": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+      "sha256": "a4405349d8a9c52136ab7861e5331dc40e85574bd91cb8889a298a2ff4c52e26",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/repository2-3.xml"
+    },
+    {
+      "file": "platform-35_r02.zip",
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+      "bytes": 64273788,
+      "publishedSHA1": "0bb560a90a7a2cbd0dd8348224d518b638fe7949",
+      "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/repository2-3.xml"
+    },
+    {
+      "file": "x86_64-ps16k-35_r05.zip",
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-ps16k-35_r05.zip",
+      "bytes": 1696342085,
+      "publishedSHA1": "d709cf26b375abecfbbf5803afd20749ddfa2865",
+      "sha256": "61ae26a86ec209e200337fcd04329c2f568b1d920d4e555712dec95fd89c22ec",
+      "kind": "google",
+      "publishedMetadata": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
+    },
+    {
+      "file": "jdk17-linux.tar.gz",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/0c51dbc9-60e3-4f86-8bb5-c028c9b7fc63/d3f7e45d00a8b845dc9de42fc63d5547/microsoft-jdk-17.0.21.1-linux-x64.tar.gz",
+      "bytes": 192104050,
+      "sha256": "cafc6629e9e8ac25ec4168dbfea1fef9c00293607bfeb9f23dcc5c63b6f3f719",
+      "kind": "jdk",
+      "fingerprint": "B602433384B8991302924D8235531D315B21C189"
+    },
+    {
+      "file": "kotlin-stdlib-2.1.20.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.pom",
+      "bytes": 2322,
+      "sha256": "6750e1799ee502077dae5c3d599796f667606f60d35e95cb790448dc7912b40b",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlin-stdlib-2.1.20.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.jar",
+      "bytes": 1724057,
+      "sha256": "1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlin-stdlib-2.1.20.module",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.module",
+      "bytes": 12432,
+      "sha256": "55d296e45445f6c88699b0896706ea9550af87ad94873dc13b65bebbd5660a6f",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-1.10.2.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.10.2/kotlinx-coroutines-core-1.10.2.pom",
+      "bytes": 2030,
+      "sha256": "519da5400096f3462a4dae80783ad050413d4bc81ec7ae53fae76aef0ccbed4c",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-1.10.2.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.10.2/kotlinx-coroutines-core-1.10.2.jar",
+      "bytes": 138090,
+      "sha256": "319b653009d49c70982f98df29cc84fc7025b092cb0571c8e7532e3ad4366dae",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-1.10.2.module",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.10.2/kotlinx-coroutines-core-1.10.2.module",
+      "bytes": 47149,
+      "sha256": "8fe254177e711a7cd18a3c06d8242fce945f41c2cca13dc19b33ae42a5435016",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-jvm-1.10.2.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.pom",
+      "bytes": 2167,
+      "sha256": "658f576b96c832e7382406adb197d64d8e2e97de10e96dfa3700decfa2a60def",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-jvm-1.10.2.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.jar",
+      "bytes": 1479317,
+      "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-core-jvm-1.10.2.module",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.module",
+      "bytes": 4450,
+      "sha256": "e9e4a74b4dbfe0f5ebeed88d49f3546c3ec3089419b20e5250403135c2c64c53",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-bom-1.10.2.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.10.2/kotlinx-coroutines-bom-1.10.2.pom",
+      "bytes": 4279,
+      "sha256": "faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-android-1.10.2.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2.pom",
+      "bytes": 2193,
+      "sha256": "b92d3672e7f9e8f4c4e2ab187c3e31fecc506496396f4a5f27ee1c957a42b319",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-android-1.10.2.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2.jar",
+      "bytes": 17826,
+      "sha256": "e713f1f874244115a07571065cffa0f24f5e78300e9720fea16de3af1d75fd41",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "kotlinx-coroutines-android-1.10.2.module",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2.module",
+      "bytes": 4383,
+      "sha256": "092fe38103eec62e94540ca0cd61039ef8f7d8e46694ec033be1f63f0ea2013d",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotations-23.0.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom",
+      "bytes": 1354,
+      "sha256": "c9490f655132328df2cfbcfdf743f53fc3916d6c1d10437175a6ca6e3a67771c",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotations-23.0.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-1.9.1.pom",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.pom",
+      "bytes": 2008,
+      "sha256": "c733881c2e17d5f7c8661cc02a9159cb160b7b2094a27d593916c87d3e250636",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-1.9.1.jar",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.jar",
+      "bytes": 11586,
+      "sha256": "38322afa7345c37e29c65ec8852178ae1c26e23096a0634d07a4a3893931f58c",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-1.9.1.module",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.module",
+      "bytes": 43864,
+      "sha256": "f204b05b728a97561718bc716242e47c629c0085a80ee74fca53d4d638bcbe3f",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-jvm-1.9.1.pom",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.pom",
+      "bytes": 1826,
+      "sha256": "89b99c218d60019316b50aab79816707bc21696c896a030e1b1ae038961bcb8e",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-jvm-1.9.1.jar",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+      "bytes": 60577,
+      "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "annotation-jvm-1.9.1.module",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.module",
+      "bytes": 3388,
+      "sha256": "03fb659177c8618e47425925c11bc91f384703ea26c265be9b25cd79292b511c",
+      "kind": "maven",
+      "provenance": "Previously validated full dependency closure; SHA256-pinned; five SHA1-only artifacts additionally verified by pinned publisher signatures"
+    },
+    {
+      "file": "matrix-android-sdk.aar",
+      "url": "https://github.com/matrix-org/matrix-rust-components-kotlin/releases/download/sdk-v26.12.17/matrix-android-sdk.aar",
+      "bytes": 95906230,
+      "sha256": "fb469f7679c6965bb5cd425d327a8338a6fec5bcd3d25e22f9904199134b7ff3",
+      "kind": "maven",
+      "provenance": "Official upstream release SHA256 + independently reviewed package"
+    },
+    {
+      "file": "jna-5.18.1.aar",
+      "url": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.18.1/jna-5.18.1.aar",
+      "bytes": 522677,
+      "sha256": "7f053e3ec99e14dd71259c82c1c8a02738d64a13c31226b2acc170f3060951e0",
+      "kind": "maven",
+      "provenance": "Detached signature verified: FA7929F83AD44C4590F6CC6815C71C0A4E0B8EDD"
+    }
+  ],
+  "runtimeJars": [
+    {
+      "file": "annotation-jvm-1.9.1.jar",
+      "bytes": 60577,
+      "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+    },
+    {
+      "file": "annotations-23.0.0.jar",
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "file": "jna-5.18.1-classes.jar",
+      "bytes": 220845,
+      "sha256": "3b5492e8705f68f42aafba29d5909326ca7e6e17fce1063cba72be70131a4710"
+    },
+    {
+      "file": "kotlin-stdlib-2.1.20.jar",
+      "bytes": 1724057,
+      "sha256": "1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a"
+    },
+    {
+      "file": "kotlinx-coroutines-android-1.10.2.jar",
+      "bytes": 17826,
+      "sha256": "e713f1f874244115a07571065cffa0f24f5e78300e9720fea16de3af1d75fd41"
+    },
+    {
+      "file": "kotlinx-coroutines-core-jvm-1.10.2.jar",
+      "bytes": 1479317,
+      "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+    },
+    {
+      "file": "matrix-sdk-26.12.17-classes.jar",
+      "bytes": 7608456,
+      "sha256": "119b437fd9c4cf2c210ad27337db49fd9439f23a7b48847f273985f2719493a6"
+    }
+  ],
+  "nativeX86_64": [
+    {
+      "artifact": "matrix",
+      "entry": "jni/x86_64/libmatrix_sdk_ffi.so",
+      "bytes": 55144560,
+      "sha256": "0d2126fa25f442dceb2ca630b72c0b5870d526ddbeb9c0450d8377463d12fd7a"
+    },
+    {
+      "artifact": "jna",
+      "entry": "jni/x86_64/libjnidispatch.so",
+      "bytes": 126912,
+      "sha256": "3809247e9b804a05ed8377b87d545cf5b5e97f960f75e725bc8497b40260e417"
+    }
+  ],
+  "reviewedDependencyMetadataCount": 21,
+  "dependencyClosure": [
+    {
+      "from": "annotation-1.9.1.pom",
+      "dependency": "org.jetbrains.kotlin:kotlin-stdlib",
+      "declared": "1.9.24",
+      "selected": "2.1.20",
+      "scope": "runtime"
+    },
+    {
+      "from": "annotation-1.9.1.pom",
+      "dependency": "androidx.annotation:annotation-jvm",
+      "declared": "1.9.1",
+      "selected": "1.9.1",
+      "scope": "compile"
+    },
+    {
+      "from": "annotation-jvm-1.9.1.pom",
+      "dependency": "org.jetbrains.kotlin:kotlin-stdlib",
+      "declared": "1.9.24",
+      "selected": "2.1.20",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlin-stdlib-2.1.20.pom",
+      "dependency": "org.jetbrains:annotations",
+      "declared": "13.0",
+      "selected": "23.0.0",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlinx-coroutines-android-1.10.2.pom",
+      "dependency": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "declared": "1.10.2",
+      "selected": "1.10.2",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlinx-coroutines-android-1.10.2.pom",
+      "dependency": "org.jetbrains.kotlin:kotlin-stdlib",
+      "declared": "2.1.0",
+      "selected": "2.1.20",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlinx-coroutines-core-1.10.2.pom",
+      "dependency": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "declared": "1.10.2",
+      "selected": "1.10.2",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlinx-coroutines-core-jvm-1.10.2.pom",
+      "dependency": "org.jetbrains:annotations",
+      "declared": "23.0.0",
+      "selected": "23.0.0",
+      "scope": "compile"
+    },
+    {
+      "from": "kotlinx-coroutines-core-jvm-1.10.2.pom",
+      "dependency": "org.jetbrains.kotlin:kotlin-stdlib",
+      "declared": "2.1.0",
+      "selected": "2.1.20",
+      "scope": "compile"
+    },
+    {
+      "from": "sdk-android-26.12.17.pom",
+      "dependency": "org.jetbrains.kotlin:kotlin-stdlib",
+      "declared": "1.9.25",
+      "selected": "2.1.20",
+      "scope": "compile"
+    },
+    {
+      "from": "sdk-android-26.12.17.pom",
+      "dependency": "net.java.dev.jna:jna",
+      "declared": "5.18.1",
+      "selected": "5.18.1",
+      "scope": "runtime"
+    },
+    {
+      "from": "sdk-android-26.12.17.pom",
+      "dependency": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "declared": "1.7.3",
+      "selected": "1.10.2",
+      "scope": "runtime"
+    },
+    {
+      "from": "sdk-android-26.12.17.pom",
+      "dependency": "androidx.annotation:annotation",
+      "declared": "1.9.1",
+      "selected": "1.9.1",
+      "scope": "runtime"
+    }
+  ],
+  "selectedVersions": {
+    "org.matrix.rustcomponents:sdk-android": "26.12.17",
+    "net.java.dev.jna:jna": "5.18.1",
+    "org.jetbrains.kotlin:kotlin-stdlib": "2.1.20",
+    "org.jetbrains:annotations": "23.0.0",
+    "androidx.annotation:annotation": "1.9.1",
+    "androidx.annotation:annotation-jvm": "1.9.1",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core": "1.10.2",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm": "1.10.2",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-android": "1.10.2",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-bom": "1.10.2"
+  },
+  "microsoftPublicKeySHA256": "a0ac235f6f566132929df202802a46749866d1f0ea09faf55e56ff9c968945f9",
+  "jdkSignatureSHA256": "04ad66267fa01a63537ff22179d09803ef47d24b9fe16030e1da3b14f792eeb5",
+  "localPackageMetadata": [
+    {
+      "file": "metadata/image-package.xml",
+      "target": "system-images/android-35/google_apis_ps16k/x86_64/package.xml",
+      "bytes": 18287,
+      "sha256": "c5e80bfde8991aa4e6acfabdbd13f9a4ae563f0bf69e6b2b021a7cacfddc48df",
+      "officialPackageId": "system-images;android-35;google_apis_ps16k;x86_64",
+      "sourceOfficialMetadataSHA256": "0a8c889ac5c11150194bbed854357698b666b892c066b12363ef0411f01260f3",
+      "derivation": "Exact official remotePackage to localPackage; retain namespace/type/revision/tags/license/dependencies; omit remote-only archives/channelRef"
+    },
+    {
+      "file": "metadata/emulator-package.xml",
+      "target": "emulator/package.xml",
+      "bytes": 17800,
+      "sha256": "fbd56d740a634b7f7cb03d9c40b310e12c1d62e83502c21668a8091e9820d6a7",
+      "officialPackageId": "emulator",
+      "sourceOfficialMetadataSHA256": "352f67bfc17d846b95cd794866e6d13ee234ea20a2f4b37370471b78794f5665",
+      "derivation": "Exact official remotePackage to localPackage; retain namespace/type/revision/tags/license/dependencies; omit remote-only archives/channelRef"
+    },
+    {
+      "file": "metadata/cli19-package.xml",
+      "target": "cmdline-tools/19.0/package.xml",
+      "bytes": 17800,
+      "sha256": "5ebdf5a234ac80e73f9bb4bb729de384fcfdab6b9ffa49c27672505381e42304",
+      "officialPackageId": "cmdline-tools;19.0",
+      "sourceOfficialMetadataSHA256": "352f67bfc17d846b95cd794866e6d13ee234ea20a2f4b37370471b78794f5665",
+      "derivation": "Exact official remotePackage to localPackage; retain namespace/type/revision/tags/license/dependencies; omit remote-only archives/channelRef"
+    }
+  ]
+}

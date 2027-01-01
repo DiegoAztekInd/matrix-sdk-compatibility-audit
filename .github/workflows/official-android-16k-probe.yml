@@ -1,0 +1,53 @@
+name: Official Android 16KiB SDK probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: official-android-sdk-16k-probe
+  cancel-in-progress: false
+jobs:
+  sdk-only:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository_id == '1519844091' && github.event.repository.private == false && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch exact public source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY_ID" = "1519844091"
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$RUNNER_ENVIRONMENT" = "github-hosted"
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir sdk-probe-source
+          cd sdk-probe-source
+          git init -q
+          git remote add origin https://github.com/DiegoAztekInd/matrix-sdk-compatibility-audit.git
+          git -c protocol.file.allow=never -c core.hooksPath=/dev/null fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git -c core.hooksPath=/dev/null checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Static and fixture safety tests
+        working-directory: sdk-probe-source
+        run: /usr/bin/python3 android16k-probe/scripts/test_probe.py
+      - name: Fail-closed approval gates and verified SDK-only compilation
+        working-directory: sdk-probe-source
+        run: /usr/bin/python3 android16k-probe/scripts/probe.py build
+      - name: KVM-only runtime in isolated network namespace
+        working-directory: sdk-probe-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          command -v getfacl
+          command -v setfacl
+          test -x /usr/bin/unshare
+          test -x /usr/sbin/ip
+          uid="$(id -u)"
+          gid="$(id -g)"
+          netns="$(stat -Lc '%i' /proc/self/ns/net)"
+          acl="$PWD/android16k-probe/.probe-work/kvm-acl.before"
+          getfacl --absolute-names /dev/kvm > "$acl"
+          trap 'sudo -n setfacl --restore="$acl"' EXIT
+          sudo -n setfacl -m "u:$(id -un):rw" /dev/kvm
+          sudo -n --preserve-env=GITHUB_REPOSITORY_ID,GITHUB_REF,GITHUB_EVENT_NAME,RUNNER_ENVIRONMENT /usr/bin/unshare --net -- /usr/bin/python3 android16k-probe/scripts/probe.py runtime --uid "$uid" --gid "$gid" --parent-netns "$netns"

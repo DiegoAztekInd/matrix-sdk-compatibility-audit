@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "ownerExactPublicInventoryApproved": false,
+  "independentWorkflowClear": false,
+  "executionApproved": false,
+  "googleChecksumPolicyApproved": false,
+  "ephemeralRunnerKVMAndNetworkNamespaceApproved": false,
+  "androidSDKLicenseAccepted": false
+}

@@ -1,0 +1,9 @@
+Temporary SDK-only test APK dependency attribution
+
+Matrix Rust Components Android26.12.17 / matrix-rust-sdk997dd25af8db25ae7464a55f9bef20052bfb8185: Apache License2.0. https://github.com/matrix-org/matrix-rust-sdk
+JNA5.18.1: original dual Apache License2.0/LGPL2.1-or-later terms; this test selects Apache2.0 where offered. https://github.com/java-native-access/jna
+Kotlin standard library2.1.20, kotlinx-coroutines1.10.2, JetBrains annotations23.0.0: Apache License2.0. https://github.com/JetBrains/kotlin ; https://github.com/Kotlin/kotlinx.coroutines ; https://github.com/JetBrains/java-annotations
+AndroidX annotation1.9.1: Apache License2.0. https://android.googlesource.com/platform/frameworks/support/
+
+The exact Apache2.0 license accompanies this file. Original vendor LICENSE/NOTICE resources found in the reviewed JAR/AAR inputs are copied without modification into separate assets/vendor-notices paths. No public APK distribution is authorized by this proposal.
+Google Android SDK and emulator components are downloaded only after separate license acceptance and are not redistributed by this source proposal. Microsoft OpenJDK retains its upstream notices; archive verification does not change its license.
