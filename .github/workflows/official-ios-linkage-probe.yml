@@ -1,0 +1,41 @@
+name: Official native iOS SDK linkage probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: official-native-ios-linkage-probe
+  cancel-in-progress: false
+jobs:
+  sdk-linkage:
+    if: github.event.repository.id == 1519844091 && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Acquire exact public probe source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c credential.helper= -c core.hooksPath=/dev/null init review
+          git -C review -c credential.helper= fetch --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git -C review -c core.autocrlf=false -c core.hooksPath=/dev/null checkout --detach FETCH_HEAD
+          test "$(git -C review rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Require exact publication and execution clearance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json
+          p=json.load(open('review/native-probe/ios/REVIEW-CLEARANCE.json'))
+          for key in ['ownerExactInventoryApproved','independentWorkflowReviewApproved','nativeProbeExecutionAuthorized']:
+              assert p[key] is True, 'Uncleared native probe gate: '+key
+          assert p['swiftDistributionRevision']=='178508a6f05dba697b008500b82788c464104955'
+          assert p['xcframeworkSHA256']=='98476b4273fbaa0f28135c6eabbaf3488f9aa7ed63c6055a3af3baf4789fc097'
+          PYCODE
+      - name: Compile and load public SDK on ARM64 iOS simulator
+        shell: bash
+        working-directory: review/native-probe/ios
+        run: bash scripts/run-ios-linkage.sh
