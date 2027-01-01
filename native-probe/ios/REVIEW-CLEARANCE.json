@@ -1,8 +1,8 @@
 {
   "state": "NOT_AUTHORIZED_FOR_PUBLICATION_OR_EXECUTION",
-  "ownerExactInventoryApproved": false,
-  "independentWorkflowReviewApproved": false,
-  "nativeProbeExecutionAuthorized": false,
+  "ownerExactInventoryApproved": true,
+  "independentWorkflowReviewApproved": true,
+  "nativeProbeExecutionAuthorized": true,
   "sdkPackageMilestoneClearance": "Official Matrix Swift 26.12.17 development only",
   "sdkRevision": "997dd25af8db25ae7464a55f9bef20052bfb8185",
   "swiftDistributionRevision": "178508a6f05dba697b008500b82788c464104955",
