@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "ownerExactPublicInventoryApproved": true,
-  "independentWorkflowClear": true,
-  "executionApproved": true,
-  "googleChecksumPolicyApproved": true,
-  "ephemeralRunnerKVMAndNetworkNamespaceApproved": true,
-  "androidSDKLicenseAccepted": true
+  "ownerExactPublicInventoryApproved": false,
+  "independentWorkflowClear": false,
+  "executionApproved": false,
+  "googleChecksumPolicyApproved": false,
+  "ephemeralRunnerKVMAndNetworkNamespaceApproved": false,
+  "androidSDKLicenseAccepted": false
 }
